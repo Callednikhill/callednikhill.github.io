@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikhil Pali Portfolio</title>
+<meta name="claude:search" content="A video editor's portfolio site in a paper-collage look: cut-out ransom-note letters, taped polaroid project cards and torn paper scraps on a green cutting mat. Visitors watch a showreel, filter work by type, read a short bio and find contact links. First draft with placeholder thumbnails and links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bowlby+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: an editor's cutting mat as the desk; every block is a scrap of paper cut, torn and taped onto it. */
+:root{
+  --mat:#2a6b59; --mat-line:rgba(255,255,255,.13);
+  --paper:#f3efe4; --ink:#17140f;
+  --pink:#ff4f8b; --yolk:#ffcf33; --cobalt:#2f55d4; --kraft:#c9a877;
+  --display:"Bowlby One","Arial Black",sans-serif;
+  --body:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --hand:"Caveat","Comic Sans MS",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--mat);color:var(--paper);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden;
+  background-image:linear-gradient(var(--mat-line) 1px,transparent 1px),linear-gradient(90deg,var(--mat-line) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.28;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:3px dashed var(--yolk);outline-offset:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* a scrap of paper: torn edge lives on ::before so text stays crisp */
+.paper{position:relative;isolation:isolate;color:var(--ink);--c:var(--paper)}
+.paper::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);filter:url(#torn) drop-shadow(3px 4px 0 rgba(0,0,0,.28))}
+.tape{position:absolute;width:86px;height:26px;background:rgba(255,222,120,.78);box-shadow:0 1px 2px rgba(0,0,0,.2);z-index:2}
+.wig{rotate:var(--r,0deg);animation:boil .9s steps(1,end) infinite;animation-delay:var(--d,0s)}
+@keyframes boil{0%{rotate:var(--r,0deg)}33%{rotate:calc(var(--r,0deg) + .7deg)}66%{rotate:calc(var(--r,0deg) - .6deg)}}
+[data-depth]{translate:0 var(--py,0px)}
+.note{font-family:var(--hand);font-size:1.45rem;line-height:1.1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="torn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>
+
+<style>
+nav{position:sticky;top:0;z-index:40;padding:14px 0}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-size:1.05rem;padding:6px 14px;text-decoration:none;--c:var(--yolk);--r:-2deg}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{font-weight:600;font-size:.92rem;text-decoration:none;padding:5px 13px;transition:translate .25s cubic-bezier(.2,.9,.3,1.4)}
+.links a:hover{translate:0 -3px}
+</style>
+<nav><div class="wrap">
+  <a class="logo paper wig" href="#top">NP ✂</a>
+  <div class="links">
+    <a class="paper" href="#work">Work</a>
+    <a class="paper" href="#about" style="--c:var(--pink)">About</a>
+    <a class="paper" href="#contact" style="--c:var(--yolk)">Say hi</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{padding:34px 0 70px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.name{display:flex;flex-direction:column;gap:10px;margin:0 0 26px}
+.name span.row{display:flex;gap:6px;flex-wrap:nowrap}
+.name b{display:grid;place-items:center;flex:none;width:clamp(40px,6.8vw,84px);height:clamp(50px,8.4vw,104px);font-size:clamp(1.9rem,5.2vw,4.1rem);font-family:var(--display);font-weight:400;line-height:1}
+.name .f2{font-family:"Abril Fatface",serif}.name .f3{font-family:"Special Elite",monospace}
+.tagline{display:inline-block;padding:12px 20px;font-size:clamp(1.05rem,2.2vw,1.35rem);font-weight:600;max-width:30ch;--r:-1.2deg}
+.hero .note{margin:22px 0 0 8px;color:var(--yolk);rotate:-3deg;display:inline-block}
+.reel{aspect-ratio:4/5;padding:16px 16px 64px;--r:3deg}
+.reel .screen{height:100%;background:var(--ink);display:grid;place-items:center;position:relative;overflow:hidden;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.6px);background-size:11px 11px}
+.play{width:92px;height:92px;border-radius:50%;background:var(--pink);display:grid;place-items:center;border:0;cursor:pointer;transition:scale .3s cubic-bezier(.2,.9,.3,1.5)}
+.play:hover{scale:1.12}
+.play::after{content:"";border-left:28px solid var(--paper);border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
+.reel .cap{position:absolute;left:0;right:0;bottom:14px;text-align:center}
+.ph{position:absolute;top:10px;left:10px;font:600 .7rem var(--body);letter-spacing:.06em;text-transform:uppercase;background:var(--yolk);color:var(--ink);padding:2px 8px}
+.scrap{position:absolute;z-index:-1}
+@media (max-width:780px){.hero .wrap{grid-template-columns:1fr}.reel{max-width:360px;margin:0 auto;width:100%}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1 class="name" aria-label="Nikhil Pali">
+      <span class="row" aria-hidden="true">
+        <b class="paper wig" style="--c:var(--yolk);--r:-4deg">N</b>
+        <b class="paper wig f2" style="--c:var(--paper);--r:3deg;--d:-.3s">i</b>
+        <b class="paper wig" style="--c:var(--pink);--r:-2deg;--d:-.6s">K</b>
+        <b class="paper wig f3" style="--c:var(--kraft);--r:4deg;--d:-.2s">H</b>
+        <b class="paper wig f2" style="--c:var(--cobalt);--r:-3deg;--d:-.5s;color:var(--paper)">I</b>
+        <b class="paper wig" style="--c:var(--paper);--r:2deg;--d:-.1s">L</b>
+      </span>
+      <span class="row" aria-hidden="true">
+        <b class="paper wig f2" style="--c:var(--pink);--r:3deg;--d:-.4s">P</b>
+        <b class="paper wig" style="--c:var(--ink);--r:-3deg;--d:-.7s;color:var(--yolk)">A</b>
+        <b class="paper wig f3" style="--c:var(--yolk);--r:2deg;--d:-.2s">L</b>
+        <b class="paper wig" style="--c:var(--paper);--r:-4deg;--d:-.5s">i</b>
+      </span>
+    </h1>
+    <p class="tagline paper wig" style="--d:-.4s">Video editor in Bangalore. I cut, paste, key and animate until it feels handmade.</p>
+    <br><span class="note">short-form · long-form · motion · paper collage ↓</span>
+  </div>
+  <div class="reel paper wig" data-depth=".05" style="--d:-.3s">
+    <i class="tape" style="top:-12px;left:36%;rotate:-5deg"></i>
+    <div class="screen"><span class="ph">Sample · showreel goes here</span><button class="play" type="button" aria-label="Play showreel (placeholder)"></button></div>
+    <div class="cap note">showreel 2026</div>
+  </div>
+</div></header>
+
+<style>
+.strip{background:var(--ink);color:var(--paper);overflow:hidden;rotate:-1.2deg;margin:0 -20px;padding:12px 0;border-block:3px dashed var(--yolk)}
+.strip div{display:flex;gap:38px;width:max-content;animation:slide 26s linear infinite;font-family:var(--display);font-size:1.15rem;white-space:nowrap}
+.strip span:nth-child(even){color:var(--yolk)}
+@keyframes slide{to{translate:-50% 0}}
+</style>
+<div class="strip" aria-hidden="true"><div>
+  <span>SHORT-FORM</span><span>✂</span><span>LONG-FORM</span><span>✂</span><span>MOTION GRAPHICS</span><span>✂</span><span>PAPER COLLAGE</span><span>✂</span><span>VFX</span><span>✂</span><span>3D</span><span>✂</span>
+  <span>SHORT-FORM</span><span>✂</span><span>LONG-FORM</span><span>✂</span><span>MOTION GRAPHICS</span><span>✂</span><span>PAPER COLLAGE</span><span>✂</span><span>VFX</span><span>✂</span><span>3D</span><span>✂</span>
+</div></div>
+
+<style>
+section{padding:84px 0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5vw,3.2rem);line-height:1;margin:0;display:inline-block;padding:10px 22px;text-wrap:balance}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:38px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font:600 .92rem var(--body);border:0;background:none;cursor:pointer;padding:7px 15px;transition:translate .25s cubic-bezier(.2,.9,.3,1.4)}
+.chip:hover{translate:0 -3px}
+.chip[aria-pressed="true"]{--c:var(--ink);color:var(--yolk)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:38px 30px}
+.card{padding:12px 12px 16px;text-decoration:none;display:block;transition:translate .35s cubic-bezier(.2,.9,.3,1.3),scale .35s cubic-bezier(.2,.9,.3,1.3)}
+.card:hover{translate:0 -8px;scale:1.03;z-index:3}
+.thumb{aspect-ratio:4/5;position:relative;overflow:hidden;display:grid;place-items:center;background:var(--t);
+  background-image:radial-gradient(rgba(0,0,0,.2) 1.6px,transparent 1.7px);background-size:10px 10px}
+.thumb::after{content:"";width:62%;aspect-ratio:1;background:var(--s);clip-path:var(--shape);rotate:var(--sr)}
+.thumb em{position:absolute;inset:auto 10px 10px auto;font:600 .7rem var(--body);font-style:normal;background:var(--paper);padding:2px 8px;text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:1.08rem;line-height:1.2;margin:12px 0 2px;font-weight:800}
+.card p{margin:0;font-size:.88rem;opacity:.72}
+</style>
+<section id="work"><div class="wrap">
+  <div class="head">
+    <h2 class="paper wig" style="--c:var(--pink);--r:-2deg">The work</h2>
+    <div class="chips" id="chips" role="group" aria-label="Filter work"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note" style="color:var(--yolk);margin:34px 0 0;rotate:-1deg">thumbnails here are sample cut-outs. real ones drop in later.</p>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
+.me{aspect-ratio:1;--c:var(--kraft);display:grid;place-items:center;text-align:center;padding:20px;--r:-3deg}
+.bio{padding:30px 32px;--r:.6deg}
+.bio p{margin:0 0 14px;max-width:60ch}
+.line{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px}
+.line li{display:flex;gap:14px;align-items:baseline;border-top:2px dashed rgba(0,0,0,.25);padding-top:8px}
+.line b{font-family:var(--display);font-weight:400;min-width:5.6em;font-variant-numeric:tabular-nums}
+.stickers{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stickers span{font-weight:800;padding:7px 16px;font-size:.95rem}
+@media (max-width:780px){.about{grid-template-columns:1fr}.me{max-width:260px}}
+</style>
+<section id="about"><div class="wrap">
+  <div class="head"><h2 class="paper wig" style="--c:var(--yolk);--r:1.5deg">Who's cutting</h2></div>
+  <div class="about">
+    <div class="me paper wig" data-depth="-.04"><i class="tape" style="top:-10px;left:30%;rotate:4deg"></i><span class="note">your photo,<br>cut out with scissors</span></div>
+    <div>
+      <div class="bio paper wig" style="--d:-.4s">
+        <p><strong>I'm Nikhil, a self-taught editor.</strong> I learned editing, VFX and a bit of CGI the slow way, one timeline at a time. Now I cut short and long-form for The Creative Cult at Owled Media, and I still take freelance work.</p>
+        <p>My thing is paper collage: real photos, cut-outs, wobbly textures and transitions that feel like someone moved them by hand.</p>
+        <ul class="line">
+          <li><b>2023</b><span>Started freelancing as a video editor</span></li>
+          <li><b>2023–25</b><span>Diploma in 3D Animation &amp; VFX, NEIT Nagpur</span></li>
+          <li><b>2025</b><span>Motion graphic designer, ZTM</span></li>
+          <li><b>2025–26</b><span>Video editor, QUA Nutrition</span></li>
+          <li><b>2026</b><span>Video editor, Owled Media, Bangalore</span></li>
+        </ul>
+      </div>
+      <div class="stickers">
+        <span class="paper wig" style="--c:var(--cobalt);color:var(--paper);--r:-3deg">Premiere Pro</span>
+        <span class="paper wig" style="--c:var(--pink);--r:2deg;--d:-.3s">After Effects</span>
+        <span class="paper wig" style="--c:var(--yolk);--r:-1deg;--d:-.6s">Blender</span>
+        <span class="paper wig" style="--r:3deg;--d:-.2s">Motion graphics</span>
+        <span class="paper wig" style="--c:var(--kraft);--r:-2deg;--d:-.5s">VFX</span>
+        <span class="paper wig" style="--c:var(--ink);color:var(--yolk);--r:2deg;--d:-.1s">Sound design</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.mail{max-width:720px;margin:0 auto;padding:44px 34px 38px;text-align:center;--c:var(--paper);--r:-1deg}
+.mail h2{padding:0;font-size:clamp(2.2rem,6vw,3.8rem)}
+.mail p{margin:14px auto 24px;max-width:44ch}
+.socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.socials span{font-weight:800;padding:9px 18px}
+footer{text-align:center;padding:10px 20px 46px;font-size:.85rem;opacity:.75}
+</style>
+<section id="contact"><div class="wrap">
+  <div class="mail paper wig">
+    <i class="tape" style="top:-12px;left:12%;rotate:-6deg"></i><i class="tape" style="top:-12px;right:12%;rotate:5deg"></i>
+    <h2>Got footage?</h2>
+    <p>Send me the raw files and the vibe. I'll send back something people watch till the end.</p>
+    <div class="socials">
+      <span class="paper" style="--c:var(--yolk);--r:-2deg">your email here</span>
+      <span class="paper" style="--c:var(--pink);--r:2deg">Instagram link</span>
+      <span class="paper" style="--c:var(--cobalt);color:var(--paper);--r:-1deg">LinkedIn link</span>
+    </div>
+    <p class="note" style="margin:22px 0 0">sample slots, swap in your real links</p>
+  </div>
+</div></section>
+<footer>Cut, pasted and taped together by Nikhil Pali · Bangalore</footer>
+
+<script>
+/* ===== EDIT HERE: your projects. Add a line, save, done. =====
+   type: short | explainer | motion | 3d      link: the video URL ("" = no link yet) */
+const PROJECTS=[
+ {title:"Mexico's Homicides Have Fallen By Half",type:"explainer",note:"Paper-collage explainer",link:""},
+ {title:"The App That Had to Pay Up",type:"explainer",note:"Paper-collage explainer",link:""},
+ {title:"A Battery You Can Swallow",type:"explainer",note:"Paper-collage explainer",link:""},
+ {title:"The Creative Cult reels",type:"short",note:"Short-form entertainment",link:""},
+ {title:"Team AW reels",type:"short",note:"Personal-brand shorts",link:""},
+ {title:"Méliès and the jammed camera",type:"motion",note:"Animated story short",link:""},
+ {title:"Orange vs Black",type:"3d",note:"Blender fight scene",link:""},
+ {title:"CampusX intro",type:"motion",note:"SaaS-style animation",link:""}
+];
+const TYPES={all:"Everything",short:"Short-form",explainer:"Explainers",motion:"Motion",["3d"]:"3D"};
+const COLORS=["var(--yolk)","var(--pink)","var(--cobalt)","var(--kraft)","var(--paper)"];
+const SHAPES=["polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)","circle(50%)","polygon(0 0,100% 12%,88% 100%,10% 86%)","polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)","polygon(0 20%,60% 0,100% 55%,70% 100%,10% 80%)"];
+const grid=document.getElementById("grid"),chips=document.getElementById("chips");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function draw(f){
+  grid.innerHTML=PROJECTS.map((p,i)=>{
+    if(f!=="all"&&p.type!==f)return"";
+    const r=((i*37)%7)-3,t=COLORS[i%5],s=COLORS[(i+2)%5],tag=p.link?"a":"div",href=p.link?` href="${esc(p.link)}" target="_blank" rel="noopener"`:"";
+    return `<${tag} class="card paper wig"${href} style="--r:${r}deg;--d:-${(i%5)*.17}s">
+      <i class="tape" style="top:-11px;left:${22+(i*13)%40}%;rotate:${r*-2}deg"></i>
+      <div class="thumb" style="--t:${t};--s:${s};--shape:${SHAPES[i%5]};--sr:${r*5}deg"><em>${esc(TYPES[p.type]||p.type)}</em></div>
+      <h3>${esc(p.title)}</h3><p>${esc(p.note)}</p></${tag}>`}).join("");
+}
+function pick(f){
+  [...chips.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
+  document.startViewTransition?document.startViewTransition(()=>draw(f)):draw(f);
+}
+chips.innerHTML=Object.entries(TYPES).map(([k,v])=>`<button class="chip paper" type="button" data-f="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)pick(b.dataset.f)});
+draw("all");
+
+/* soft parallax: scraps drift a little as you scroll */
+const deep=[...document.querySelectorAll("[data-depth]")].map(el=>({el,d:+el.dataset.depth,y:0}));
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  (function tick(){
+    const vh=innerHeight;
+    for(const o of deep){const r=o.el.getBoundingClientRect(),target=(r.top+r.height/2-o.y-vh/2)*o.d;o.y+=(target-o.y)*.08;o.el.style.setProperty("--py",o.y.toFixed(2)+"px")}
+    requestAnimationFrame(tick)})();
+}
+</script>
+</body>
+</html>
