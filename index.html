@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nikhil Pali Portfolio</title>
 <meta name="claude:search" content="A video editor's portfolio site in a paper-collage look: cut-out ransom-note letters, taped polaroid project cards and torn paper scraps on a green cutting mat. Visitors watch a showreel, filter work by type, read a short bio and find contact links. First draft with placeholder thumbnails and links.">
@@ -45,13 +46,15 @@ a{color:inherit}
 <style>
 nav{position:sticky;top:0;z-index:40;padding:14px 0}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav .left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .logo{font-family:var(--display);font-size:1.05rem;padding:6px 14px;text-decoration:none;--c:var(--yolk);--r:-2deg}
 .links{display:flex;gap:8px;flex-wrap:wrap}
 .links a{font-weight:600;font-size:.92rem;text-decoration:none;padding:5px 13px;transition:translate .25s cubic-bezier(.2,.9,.3,1.4)}
 .links a:hover{translate:0 -3px}
 </style>
 <nav><div class="wrap">
-  <a class="logo paper wig" href="#top">NP ✂</a>
+  <div class="left"><a class="logo paper wig" href="#top">NP</a>
+  <div class="switch paper" role="group" aria-label="Switch side"><a href="#top" id="sw-e" class="on">Editor</a><a href="#creator" id="sw-c">Creator</a></div></div>
   <div class="links">
     <a class="paper" href="#work">Work</a>
     <a class="paper" href="#about" style="--c:var(--pink)">About</a>
@@ -62,25 +65,29 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px
 <style>
 .hero{padding:34px 0 70px;position:relative}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.name{display:flex;flex-direction:column;gap:10px;margin:0 0 26px}
+.stack{display:flex;flex-direction:column;align-items:flex-start;gap:32px}
+.name{display:flex;flex-direction:column;gap:10px;margin:0}
 .name span.row{display:flex;gap:6px;flex-wrap:nowrap}
 .name b{display:grid;place-items:center;flex:none;width:clamp(40px,6.8vw,84px);height:clamp(50px,8.4vw,104px);font-size:clamp(1.9rem,5.2vw,4.1rem);font-family:var(--display);font-weight:400;line-height:1}
 .name .f2{font-family:"Abril Fatface",serif}.name .f3{font-family:"Special Elite",monospace}
-.tagline{display:inline-block;padding:12px 20px;font-size:clamp(1.05rem,2.2vw,1.35rem);font-weight:600;max-width:30ch;--r:-1.2deg}
-.hero .note{margin:22px 0 0 8px;color:var(--yolk);rotate:-3deg;display:inline-block}
-.reel{aspect-ratio:4/5;padding:16px 16px 64px;--r:3deg}
+.tagline{margin:0;padding:12px 20px;font-size:clamp(1.05rem,2.2vw,1.35rem);font-weight:600;max-width:30ch;--r:-1.2deg}
+.hero .note{margin:0 0 0 8px;color:var(--yolk);rotate:-3deg;display:inline-block}
+.reel{aspect-ratio:4/5;padding:16px 16px 76px;--r:3deg}
 .reel .screen{height:100%;background:var(--ink);display:grid;place-items:center;position:relative;overflow:hidden;
   background-image:radial-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.6px);background-size:11px 11px}
 .play{width:92px;height:92px;border-radius:50%;background:var(--pink);display:grid;place-items:center;border:0;cursor:pointer;transition:scale .3s cubic-bezier(.2,.9,.3,1.5)}
 .play:hover{scale:1.12}
 .play::after{content:"";border-left:28px solid var(--paper);border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
-.reel .cap{position:absolute;left:0;right:0;bottom:14px;text-align:center}
+.reel .cap{position:absolute;left:0;right:0;bottom:26px;text-align:center;color:var(--ink);margin:0;font-size:1.7rem}
+.reel .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reel.ig{aspect-ratio:auto;max-width:350px;margin-inline:auto;width:100%}
+.reel.ig .screen{height:auto;aspect-ratio:9/18;background:#fff}
 .ph{position:absolute;top:10px;left:10px;font:600 .7rem var(--body);letter-spacing:.06em;text-transform:uppercase;background:var(--yolk);color:var(--ink);padding:2px 8px}
 .scrap{position:absolute;z-index:-1}
 @media (max-width:780px){.hero .wrap{grid-template-columns:1fr}.reel{max-width:360px;margin:0 auto;width:100%}}
 </style>
 <header class="hero" id="top"><div class="wrap">
-  <div>
+  <div class="stack">
     <h1 class="name" aria-label="Nikhil Pali">
       <span class="row" aria-hidden="true">
         <b class="paper wig" style="--c:var(--yolk);--r:-4deg">N</b>
@@ -97,13 +104,14 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px
         <b class="paper wig" style="--c:var(--paper);--r:-4deg;--d:-.5s">i</b>
       </span>
     </h1>
-    <p class="tagline paper wig" style="--d:-.4s">Video editor in Bangalore. I cut, paste, key and animate until it feels handmade.</p>
-    <br><span class="note">short-form · long-form · motion · paper collage ↓</span>
+    <p class="tagline paper wig" style="--d:-.4s">AI-native video editor in Bangalore. I cut, paste, key and animate using AI until it feels handmade.</p>
+    <span class="note">short-form · long-form · motion · paper collage ↓</span>
+    <a class="big paper wig" href="#creator" style="--c:var(--pink);--r:1.5deg;--d:-.2s">I also make my own videos<b>See my creator side →</b></a>
   </div>
   <div class="reel paper wig" data-depth=".05" style="--d:-.3s">
     <i class="tape" style="top:-12px;left:36%;rotate:-5deg"></i>
-    <div class="screen"><span class="ph">Sample · showreel goes here</span><button class="play" type="button" aria-label="Play showreel (placeholder)"></button></div>
-    <div class="cap note">showreel 2026</div>
+    <div class="screen" id="latest"></div>
+    <div class="cap note">watch my latest video</div>
   </div>
 </div></header>
 
@@ -121,7 +129,7 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px
 <style>
 section{padding:84px 0}
 h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5vw,3.2rem);line-height:1;margin:0;display:inline-block;padding:10px 22px;text-wrap:balance}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:38px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
 .chips{display:flex;gap:10px;flex-wrap:wrap}
 .chip{font:600 .92rem var(--body);border:0;background:none;cursor:pointer;padding:7px 15px;transition:translate .25s cubic-bezier(.2,.9,.3,1.4)}
 .chip:hover{translate:0 -3px}
@@ -131,7 +139,6 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5vw,3.2rem);l
 .card:hover{translate:0 -8px;scale:1.03;z-index:3}
 .thumb{aspect-ratio:4/5;position:relative;overflow:hidden;display:grid;place-items:center;background:var(--t);
   background-image:radial-gradient(rgba(0,0,0,.2) 1.6px,transparent 1.7px);background-size:10px 10px}
-.thumb::after{content:"";width:62%;aspect-ratio:1;background:var(--s);clip-path:var(--shape);rotate:var(--sr)}
 .thumb em{position:absolute;inset:auto 10px 10px auto;font:600 .7rem var(--body);font-style:normal;background:var(--paper);padding:2px 8px;text-transform:uppercase;letter-spacing:.05em}
 .card h3{font-size:1.08rem;line-height:1.2;margin:12px 0 2px;font-weight:800}
 .card p{margin:0;font-size:.88rem;opacity:.72}
@@ -152,7 +159,7 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5vw,3.2rem);l
 .line{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px}
 .line li{display:flex;gap:14px;align-items:baseline;border-top:2px dashed rgba(0,0,0,.25);padding-top:8px}
 .line b{font-family:var(--display);font-weight:400;min-width:5.6em;font-variant-numeric:tabular-nums}
-.stickers{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stickers{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .stickers span{font-weight:800;padding:7px 16px;font-size:.95rem}
 @media (max-width:780px){.about{grid-template-columns:1fr}.me{max-width:260px}}
 </style>
@@ -183,8 +190,37 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5vw,3.2rem);l
 .mail p{margin:14px auto 24px;max-width:44ch}
 .socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .socials span{font-weight:800;padding:9px 18px}
+.fb{max-width:720px;margin:40px auto 0;padding:32px 34px;text-align:center;--c:var(--kraft);--r:1deg;display:grid;gap:16px;justify-items:center}
+.fb h3{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,4vw,2.1rem);margin:0;line-height:1}
+.fb p{margin:0;max-width:46ch}
+.fb .small{font-size:.82rem;opacity:.75}
+.fb textarea,.fb input{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:2px dashed var(--ink);padding:12px 14px;border-radius:0}
+.fb textarea{min-height:120px;resize:vertical}
+.fb button{font-family:var(--display);font-size:1.1rem;background:var(--ink);color:var(--yolk);border:0;padding:12px 24px;cursor:pointer;transition:scale .3s cubic-bezier(.2,.9,.3,1.5)}
+.fb button:hover{scale:1.06}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 footer{text-align:center;padding:10px 20px 46px;font-size:.85rem;opacity:.75}
 </style>
+<section id="creator"><div class="wrap">
+  <h2 class="ctitle paper wig" style="--c:var(--yolk);--r:-2deg">The creator side</h2>
+  <div class="cintro">
+    <div class="bio paper wig" style="--d:-.3s">
+      <p class="note" style="font-size:1.6rem;margin:0 0 18px">(Hey, I'm Nikhil. I'm 11 years old and I just started making videos. I love making videos!)</p>
+      <p>Hey, I'm Nikhil. I've been making videos for almost 10 years now, and to be honest, I don't have much to show for it.</p>
+      <p>It's only since I started editing professionally that I've begun doing this properly. Before that I never had the time or the resources. I get it, that's just an excuse. But I was a kid and I didn't know how things worked.</p>
+      <p style="margin:0">Now I'm doing my best to build myself into a proper, successful content creator too. You can check out my videos down here.</p>
+    </div>
+    <div class="clinks">
+      <a class="paper wig" href="https://youtube.com/@called_nikhill" target="_blank" rel="noopener" style="--c:var(--pink);--r:-2deg">YouTube @called_nikhill ↗</a>
+      <a class="paper wig" href="https://www.instagram.com/called_nikhill" target="_blank" rel="noopener" style="--r:2deg;--d:-.4s">Instagram @called_nikhill ↗</a>
+    </div>
+  </div>
+  <h2 class="sub paper wig" style="--c:var(--pink);--r:1.5deg">My videos</h2>
+  <div class="grid" id="cgrid"></div>
+  <h2 class="sub paper wig" style="--r:-1.5deg">Brand collabs</h2>
+  <div class="grid" id="bgrid"></div>
+  <div style="margin-top:64px"><a class="big paper" href="#top">Done here?<b>← Back to the editor side</b></a></div>
+</div></section>
 <section id="contact"><div class="wrap">
   <div class="mail paper wig">
     <i class="tape" style="top:-12px;left:12%;rotate:-6deg"></i><i class="tape" style="top:-12px;right:12%;rotate:5deg"></i>
@@ -194,12 +230,23 @@ footer{text-align:center;padding:10px 20px 46px;font-size:.85rem;opacity:.75}
       <a class="paper" href="mailto:work.nikhil016@gmail.com" style="--c:var(--yolk);--r:-2deg">work.nikhil016@gmail.com</a>
       <a class="paper" href="https://www.instagram.com/called_nikhill" target="_blank" rel="noopener" style="--c:var(--pink);--r:2deg">Instagram @called_nikhill</a>
     </div>
-    <p class="note" style="margin:22px 0 0">open for freelance projects</p>
+    <p class="note" style="margin:32px auto 0">open for freelance projects</p>
   </div>
+  <form class="fb paper wig" id="fb" style="--d:-.4s">
+    <h3>Got feedback?</h3>
+    <p>Tell me what you think of my work or this site. Good or bad, I read all of it.</p>
+    <label for="fb-msg" class="sr">Your feedback</label>
+    <textarea id="fb-msg" required placeholder="Type your feedback here"></textarea>
+    <label for="fb-name" class="sr">Your name (optional)</label>
+    <input id="fb-name" type="text" placeholder="Your name (optional)" autocomplete="name">
+    <button type="submit">Send feedback →</button>
+    <p class="small" id="fb-say">This opens your email app with the message ready to send to work.nikhil016@gmail.com</p>
+  </form>
 </div></section>
 <style>
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .thumb em{z-index:1}
+.thumb strong{font-family:var(--display);font-weight:400;font-size:1.35rem;line-height:1.15;padding:16px;text-align:center;text-wrap:balance}
 .vid .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vid .screen .play{position:relative}
 .ig .vid .screen{aspect-ratio:9/19;background:#fff}
@@ -208,11 +255,28 @@ footer{text-align:center;padding:10px 20px 46px;font-size:.85rem;opacity:.75}
 .me{padding:14px}
 .me img{width:100%;height:100%;object-fit:cover;display:block}
 .socials a{font-weight:800;padding:9px 18px;text-decoration:none}
+.switch{display:flex;gap:4px;padding:5px;--r:1deg}
+.switch a{font-family:var(--display);font-size:1rem;padding:6px 16px;text-decoration:none;color:var(--ink);transition:background .25s,color .25s}
+.switch a.on{background:var(--ink);color:var(--yolk)}
+.big{display:inline-block;padding:14px 26px;text-decoration:none;font-weight:600;transition:scale .3s cubic-bezier(.2,.9,.3,1.5)}
+.big b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.15}
+.big:hover{scale:1.06}
+body{transition:background-color .5s}
+body.creator{--mat:#3b3fa0}
+#creator{display:none;padding-top:40px}
+body.creator #creator{display:block}
+body.creator .hero,body.creator .strip,body.creator #work,body.creator #about,body.viewing #creator{display:none}
+.ctitle{font-size:clamp(2.4rem,7vw,4.6rem)}
+.cintro{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;margin:40px 0 0}
+.clinks{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.clinks a{font-weight:800;padding:9px 18px;text-decoration:none}
+.sub{font-size:clamp(1.5rem,3.6vw,2.3rem);margin:64px 0 40px}
+@media (max-width:780px){.cintro{grid-template-columns:1fr}}
 #project{display:none;padding:30px 0 84px}
 body.viewing #project{display:block}
 body.viewing .hero,body.viewing .strip,body.viewing #work,body.viewing #about,body.viewing #contact{display:none}
-.back{display:inline-block;text-decoration:none;margin-bottom:26px}
-.meta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 38px}
+.back{display:inline-block;text-decoration:none;margin-bottom:32px}
+.meta{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 40px}
 .meta span{padding:8px 16px;font-size:.95rem;font-weight:600}
 .meta b{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
 .pgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
@@ -221,13 +285,13 @@ body.viewing .hero,body.viewing .strip,body.viewing #work,body.viewing #about,bo
 .vid .screen{aspect-ratio:16/9;background:var(--ink);position:relative;display:grid;place-items:center;overflow:hidden;background-image:radial-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.6px);background-size:11px 11px}
 .tall .vid .screen{aspect-ratio:9/16}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.watch{display:inline-block;margin-top:18px;font-weight:800;padding:8px 16px;text-decoration:none;--c:var(--pink)}
+.watch{display:inline-block;margin-top:32px;font-weight:800;padding:8px 16px;text-decoration:none;--c:var(--pink)}
 .words{display:grid;gap:28px}
 .words>div{padding:24px 28px}
 .words h3{font-family:var(--display);font-weight:400;font-size:1.3rem;margin:0 0 8px}
 .words p{margin:0;max-width:60ch}
 .words ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
-.pnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:50px}
+.pnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:64px}
 .pnav a{text-decoration:none}
 @media (max-width:780px){.pgrid,.pgrid.tall{grid-template-columns:1fr}}
 </style>
@@ -239,57 +303,83 @@ body.viewing .hero,body.viewing .strip,body.viewing #work,body.viewing #about,bo
    Every project gets its own page. Fill what you have, leave the rest out.
    id      : short name for the link, small letters and hyphens only (page opens at yoursite/#id)
    type    : short | long | motion
-   thumb   : link to the thumbnail image      more: a page to open when there is no video link
+   thumb   : link to the thumbnail image
    video   : YouTube, Instagram or Vimeo link plays on the page
    vertical: true for 9:16 reels and shorts
+   creator : true puts the video on the creator side (under "My videos") instead of the editor grid
+   tag     : small label on a creator card, like "Tech" or "Vlog"
+   collab  : true for a brand collaboration (shows only under "Brand collabs" on the creator side)
    brief   : what the brand needed        process: the steps, one per line */
-const F="https://www.foriio.com/nikhil-pali/",IMG="https://img.foriio.com/images/";
+/* The frame at the top shows the newest public upload of this YouTube channel, on its own.
+   To pin one video instead, set LATEST_CHANNEL to "" and paste a link in LATEST. */
+const LATEST_CHANNEL="UCAi6Eogg6d0Z6yxsbUN_sNQ";
+const LATEST="https://www.instagram.com/reel/DfrFZ0zgqjN/";
+const IMG="https://img.foriio.com/images/";
 const PROJECTS=[
  {id:"ai-video-editing-lie",title:"Exposing the Biggest Lie About AI Video Editing",type:"long",note:"Long-form educational video",
-  brand:"The Creative Cult",role:"Edit, motion graphics, sound design",year:"2026",tools:"Premiere Pro, After Effects, Claude",
+  brand:"The Creative Cult",role:"Edit, AI-powered editing, motion graphics, sound design",year:"2026",tools:"Premiere Pro, After Effects, Claude",
   video:"https://youtu.be/Fv2mGoyqPF4",thumb:"https://i.ytimg.com/vi/Fv2mGoyqPF4/hqdefault.jpg",
-  brief:"Make the ideas in the script easier for the viewer to follow.",
+  brief:"Make the script's ideas easy to follow.",
   process:["Edit and sound design in Premiere Pro.","Motion graphics built in After Effects, with Claude speeding up the build.","Finished in 6 to 7 hours thanks to an AI-accelerated workflow."]},
- {id:"ai-video-editing-for-myself",title:"AI Video Editing for myself",type:"short",note:"Reel",role:"Video editor, motion graphics",
-  video:"https://www.instagram.com/reel/DfrFZ0zgqjN/",thumb:IMG+"uploads/work-assets/vid-385661-86664.jpeg",more:F+"wk_AYgtGAVOVEPnrrJ8Wb9NRDV5tPwFBdVebhqe9qkKjdwybAgt7w"},
+ {id:"google-photos-storage",creator:true,title:"How Google Photos storage really works",type:"short",tag:"Tech",note:"Tech video",
+  video:"https://www.instagram.com/reel/DfrFZ0zgqjN/",thumb:IMG+"uploads/work-assets/vid-385661-86664.jpeg",
+  brief:"One of my tech videos. I talk about how Google Photos and its limited storage work, how you can get more and how not to. This is the tech side of my content, and there are more like it."},
  {id:"video-for-ayush-wadhwa",title:"Video for Ayush Wadhwa",type:"motion",note:"Motion graphics reel",brand:"Ayush Wadhwa",role:"Motion graphics, video editor",
-  video:"https://www.instagram.com/reel/DcRCgcFpt8-/",thumb:IMG+"uploads/work-assets/vid-385654-86443.jpeg",more:F+"wk_AZHlJ25WbzS4ESBJm1wqecF0QyzULeeYIWf1U1uNnNwBq2YKsA"},
+  video:"https://www.instagram.com/reel/DcRCgcFpt8-/",thumb:IMG+"uploads/work-assets/vid-385654-86443.jpeg"},
  {id:"motion-graphic-video",title:"Motion graphic video",type:"motion",note:"Motion graphics reel",role:"Video editor, motion graphics",
-  video:"https://www.instagram.com/reel/DXOVGhHiJCU/",thumb:IMG+"store/MkB9k0J2ZRPK_1779190473.jpg",more:F+"wk_AUVBQmzLDah60kRZFktnpNOXnfEU1uZKbiLutp70t21bq-Y-uw",
+  video:"https://www.instagram.com/reel/DXOVGhHiJCU/",thumb:IMG+"store/MkB9k0J2ZRPK_1779190473.jpg",
   brief:"I wanted to make something good. The script is picked up as it is from @saasflash and the visuals are heavily inspired by the same video on their page, but I recorded the audio myself."},
- {id:"my-new-year-video",title:"My new year video",type:"short",note:"Personal video",role:"Video editor, motion graphics",
-  thumb:IMG+"store/o41c-9uv6INe_1775285748.jpg",more:F+"wk_AXlfa9XtdCntucJz_1rnSs9NylHUCn3Y3E5bOdbU3_MO0USLIQ"},
+ {id:"my-new-year-video",creator:true,title:"My New Year video",type:"short",tag:"Yearly note",note:"A note to myself",
+  video:"https://www.instagram.com/reel/DS8bFOmiBCY/",thumb:IMG+"store/o41c-9uv6INe_1775285748.jpg",
+  brief:"My yearly New Year video, a tradition I started last year. I look back on the whole year, how it went and how I want to step into the next one. It is basically a note to myself."},
  {id:"reel-for-inc",title:"Reel for INC",type:"short",note:"Reel",brand:"INC",role:"Video editor, motion graphics",
-  video:"https://www.instagram.com/reel/DVLTdsRj3UN/",thumb:IMG+"store/IS1b5ufQmFpB_1775284817.jpg",more:F+"wk_Aewxu2V6dsoHmV_7YFVAuuGGtydKiEOc_zD_j92nTfdeBjIPMg",
+  video:"https://www.instagram.com/reel/DVLTdsRj3UN/",thumb:IMG+"store/IS1b5ufQmFpB_1775284817.jpg",
   brief:"One of my recent works, with a stronger hook and motion graphics in the very first frame to grab attention straight away."},
- {id:"intro-1",title:"Intro 1",type:"motion",note:"Client intro",role:"Video artist, motion graphics",
-  thumb:IMG+"store/_DJkcnKNIS4b_1732687118.jpg",more:F+"wk_ASkQWtXhxAif92aT6cFoBUko5uFT0SGPISOQl9uP-Re9qkBtoQ",
-  brief:"An intro video I made for a client. This one was very fun to make."},
- {id:"documentary-1",title:"Documentary 1",type:"long",note:"Documentary",role:"Video artist, motion graphics",
-  thumb:IMG+"store/7JsiQCVRGWf4_1729367342.jpg",more:F+"wk_AS9xmQyfs8cFb9zHjWObVIkTvYbL4gebjwBziT6nH9MKyoQoMg",
-  brief:"A sneak peek of one of the documentaries I've made."},
- {id:"ad-promo",title:"AD Promo",type:"motion",note:"Ad promo",role:"Video editor, motion graphics",
-  thumb:IMG+"store/2VtNDrrdOkRK_1753044159.jpg",more:F+"wk_AaEl1tEt5OFE5ubhgqWbenvH5-xOYhTue23WstPfD3-CX7fMAQ"},
- {id:"documentary-2",title:"Documentary 2",type:"long",note:"Documentary",role:"Video editor, video artist, motion graphics",
-  thumb:IMG+"store/roTYMBmKw-U7_1729368362.jpg",more:F+"wk_ASt4NH_WKgYi0ytZ7lZ_lKZm2nz1WSa25eNabIdAa_q0-1kcjA",
-  brief:"The best video I've done so far. I personally enjoyed making it, as it challenged my basics in After Effects."},
- {id:"youtube-intro",title:"YouTube Intro",type:"motion",note:"Channel intro",role:"Video editor, motion graphics",
-  thumb:IMG+"store/xQkbXGwjcIkF_1753044006.jpg",more:F+"wk_AdsGsQy236AwGLA1E6KxaexW2D_SoqR-etdHhrUpXKSfXv7nTQ"}
+ {id:"intro-1",title:"Documentary intro",type:"motion",note:"Fast-cut intro",role:"Video artist, motion graphics",
+  video:"https://youtu.be/PKXRzdPHw7A",thumb:"https://i.ytimg.com/vi/PKXRzdPHw7A/hqdefault.jpg",
+  brief:"A very old intro, made before AI was a big part of the editing industry. It had to be very fast and very specific, so an element changes almost every half second."},
+ {id:"documentary-1",title:"Epikwhale mini documentary intro",type:"motion",note:"Mini documentary intro",role:"Video artist, motion graphics",
+  video:"https://youtu.be/uhkl6J1QUSg",thumb:"https://i.ytimg.com/vi/uhkl6J1QUSg/hqdefault.jpg",
+  brief:"A mini documentary intro for Epikwhale. It had to be tight, so it is fast-paced, with something changing about every half second."},
+ {id:"youtube-intro",title:"Crypto scams intro",type:"motion",note:"Fast-paced video intro",role:"Video editor, motion graphics",
+  video:"https://youtu.be/Qh2f10aC5Yc",thumb:"https://i.ytimg.com/vi/Qh2f10aC5Yc/hqdefault.jpg",
+  brief:"Another very fast-paced intro, made for a video about crypto scams. It is short, but the motion graphics keep changing the whole way through. This one is very old too."},
+ {id:"ai-gtm-breakdown",title:"AI GTM breakdown",type:"motion",note:"Passion project",role:"Motion graphics, edit",tools:"After Effects",vertical:true,
+  video:"https://youtube.com/shorts/wU2LuM2npgo",thumb:"https://i.ytimg.com/vi/wU2LuM2npgo/hqdefault.jpg",
+  brief:"A passion project. I made this AI GTM breakdown to try out effects I had learned in After Effects."},
+ {id:"painting-with-a-chip",creator:true,title:"An SD chip planted in a painting",type:"short",tag:"Art + tech",note:"Painting meets tech",
+  video:"https://www.instagram.com/reel/DewGs0TBbMS/",thumb:"https://www.instagram.com/p/DewGs0TBbMS/media/?size=l",
+  brief:"I love painting, so this one hides an SD chip inside a painting. Blending art with tech is a part of my content I want to do more of, because it makes both more interesting."},
+ {id:"crt-tv-2002",creator:true,title:"How fascinating a 2002 CRT TV is",type:"short",tag:"Vintage tech",note:"Vintage tech",
+  video:"https://www.instagram.com/reel/DeeC4vNBeyz/",thumb:"https://www.instagram.com/p/DeeC4vNBeyz/media/?size=l",
+  brief:"I am into vintage tech a lot. I have a camera from the 1980s and I love collecting things like it. This video is me showing how fascinating a 2002 CRT TV is."},
+ {id:"spider-man-screenx-vlog",creator:true,title:"Spider-Man: Brand New Day in ScreenX",type:"short",tag:"Vlog",note:"Vlog",
+  video:"https://www.instagram.com/reel/DbgMC0wBsWs/",thumb:"https://www.instagram.com/p/DbgMC0wBsWs/media/?size=l",
+  brief:"A vlog where I documented watching Spider-Man: Brand New Day in ScreenX, which was marketed as shot for ScreenX, and shared my opinions on it."},
+ {id:"first-viral-video",creator:true,title:"My first viral video",type:"short",tag:"Viral",note:"Made in under 45 minutes",
+  video:"https://www.instagram.com/reel/DFtA6QCIl-5/",thumb:"https://www.instagram.com/p/DFtA6QCIl-5/media/?size=l",
+  brief:"My first viral video, and honestly not one I am proud of. It was shot and edited in under 45 minutes with some random clicks and cuts, and it still went viral. That is what I hate most about Instagram. Quick rant over. I love making videos."},
+ {id:"stickitup-collab",collab:true,title:"My first brand collab",type:"short",note:"Brand collaboration",brand:"Stickitup",role:"Creator, all of the editing",
+  video:"https://www.instagram.com/reel/DgkSHhnvx7Q/",thumb:"https://www.instagram.com/p/DgkSHhnvx7Q/media/?size=l",
+  brief:"My first brand collaboration. It had to be quick, so I did all of the editing on my own.",
+  process:["Kept it simple on purpose: match cuts, musical sound effects and basic effects only.","Chose a quick, relatable edit over higher-end video editing, so it feels closer to the viewer."]}
 ];
 const TYPES={all:"Everything",short:"Short-form",long:"Long-form",motion:"Motion"};
 const COLORS=["var(--yolk)","var(--pink)","var(--cobalt)","var(--kraft)","var(--paper)"];
 const SHAPES=["polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)","circle(50%)","polygon(0 0,100% 12%,88% 100%,10% 86%)","polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)","polygon(0 20%,60% 0,100% 55%,70% 100%,10% 80%)"];
 const grid=document.getElementById("grid"),chips=document.getElementById("chips");
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function draw(f){
-  grid.innerHTML=PROJECTS.map((p,i)=>{
-    if(f!=="all"&&p.type!==f)return"";
-    const r=((i*37)%7)-3,t=COLORS[i%5],s=COLORS[(i+2)%5],tag="a",href=` href="#${esc(p.id)}"`;
-    return `<${tag} class="card paper wig"${href} style="--r:${r}deg;--d:-${(i%5)*.17}s">
-      <i class="tape" style="top:-11px;left:${22+(i*13)%40}%;rotate:${r*-2}deg"></i>
-      <div class="thumb" style="--t:${t};--s:${s};--shape:${SHAPES[i%5]};--sr:${r*5}deg">${p.thumb?`<img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:""}<em>${esc(TYPES[p.type]||p.type)}</em></div>
-      <h3>${esc(p.title)}</h3><p>${esc(p.note)}</p></${tag}>`}).join("");
+function card(p){
+  const i=PROJECTS.indexOf(p),r=((i*37)%7)-3,t=COLORS[i%5],s=COLORS[(i+2)%5];
+  return `<a class="card paper wig" href="#${esc(p.id)}" style="--r:${r}deg;--d:-${(i%5)*.17}s">
+    <i class="tape" style="top:-11px;left:${22+(i*13)%40}%;rotate:${r*-2}deg"></i>
+    <div class="thumb" style="--t:${t};--s:${s};--shape:${SHAPES[i%5]};--sr:${r*5}deg">${p.thumb?`<img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('strong'),{textContent:this.dataset.t}))" data-t="${esc(p.title)}">`:`<strong>${esc(p.title)}</strong>`}<em>${esc(p.collab?(p.brand||"Collab"):(p.tag||TYPES[p.type]||p.type))}</em></div>
+    <h3>${esc(p.title)}</h3><p>${esc(p.note||"")}</p></a>`;
 }
+const sample=(t,n)=>`<div class="card paper" style="--r:-2deg"><div class="thumb" style="--t:var(--kraft);--s:var(--paper);--shape:${SHAPES[3]};--sr:8deg"><em>Sample</em></div><h3>${t}</h3><p>${n}</p></div>`;
+function draw(f){grid.innerHTML=PROJECTS.filter(p=>!p.collab&&!p.creator&&(f==="all"||p.type===f)).map(card).join("")}
+document.getElementById("cgrid").innerHTML=PROJECTS.filter(p=>p.creator&&!p.collab).map(card).join("")||sample("Your first video","Shows here with its own page");
+document.getElementById("bgrid").innerHTML=PROJECTS.filter(p=>p.collab).map(card).join("")||sample("Your first brand collab","Brand, brief and process on its own page");
 function pick(f){
   [...chips.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
   document.startViewTransition?document.startViewTransition(()=>draw(f)):draw(f);
@@ -308,25 +398,40 @@ function page(i){
   const words=(p.brief?`<div class="paper wig" style="--r:.6deg;--d:-.3s"><h3>The brief</h3><p>${esc(p.brief)}</p></div>`:"")+
     (p.process?`<div class="paper wig" style="--c:var(--kraft);--r:-.6deg;--d:-.5s"><h3>The process</h3><ol>${p.process.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`:"");
   const still=(p.thumb?`<img src="${esc(p.thumb)}" alt="" onerror="this.remove()">`:"")+`<span class="play" aria-hidden="true"></span>`;
-  const screen=e?`<iframe src="${e.src}" title="${esc(p.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
-    :out?`<a href="${esc(out)}" target="_blank" rel="noopener" aria-label="Watch ${esc(p.title)}" style="position:absolute;inset:0;display:grid;place-items:center">${still}</a>`:`<span class="ph">Video goes here</span>`;
-  pv.innerHTML=`<a class="chip paper back" href="#work">← All work</a><br>
+  const screen=e?`<iframe src="${e.src}" title="${esc(p.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>`
+    :out?`<a href="${esc(out)}" target="_blank" rel="noopener" aria-label="Watch ${esc(p.title)}" style="position:absolute;inset:0;display:grid;place-items:center">${still}</a>`:(p.thumb?`<img src="${esc(p.thumb)}" alt="" onerror="this.remove()">`:"");
+  pv.innerHTML=`<a class="chip paper back" href="#${back}">← ${back==="creator"?"Creator side":"All work"}</a><br>
    <h2 class="paper wig" style="--c:var(--yolk);--r:-1.5deg">${esc(p.title)}</h2>
    <div class="meta">${meta.map((m,k)=>`<span class="paper wig" style="--c:${cols[k]};--r:${[-2,1.5,-1,2][k]}deg;--d:-${k*.2}s"><b>${m[0]}</b>${esc(m[1])}</span>`).join("")}</div>
    <div class="pgrid${p.vertical||(e&&e.ig)?" tall":""}${e&&e.ig?" ig":""}${words?"":" solo"}">
     <div><div class="vid paper wig" style="--r:-1deg"><i class="tape" style="top:-12px;left:38%;rotate:-4deg"></i><div class="screen">${screen}</div></div>
-      ${out?`<a class="watch paper" href="${esc(out)}" target="_blank" rel="noopener">${v?"Watch the video":"See it on Foriio"} ↗</a>`:""}</div>
+      ${v?`<a class="watch paper" href="${esc(v)}" target="_blank" rel="noopener">Watch the video ↗</a>`:`<span class="watch paper" style="--c:var(--kraft)">Video coming soon</span>`}</div>
     ${words?`<div class="words">${words}</div>`:""}
    </div>
    <div class="pnav"><a class="chip paper" href="#${esc(prev.id)}">← ${esc(prev.title)}</a><a class="chip paper" href="#${esc(next.id)}" style="--c:var(--yolk)">${esc(next.title)} →</a></div>`;
 }
+const lt=document.getElementById("latest"),le=LATEST_CHANNEL?{src:"https://www.youtube-nocookie.com/embed/videoseries?list=UU"+LATEST_CHANNEL.slice(2)}:embed(LATEST);
+if(le){lt.innerHTML=`<iframe src="${le.src}" title="My latest video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>`;if(le.ig)lt.closest(".reel").classList.add("ig")}
+else lt.innerHTML=`<a class="play" href="${esc(LATEST)}" target="_blank" rel="noopener" aria-label="Watch my latest video"></a>`;
+let back="work";
 function route(){
-  const id=location.hash.slice(1),i=PROJECTS.findIndex(p=>p.id===id),on=i>-1;
-  document.body.classList.toggle("viewing",on);
+  const id=location.hash.slice(1),i=PROJECTS.findIndex(p=>p.id===id),on=i>-1,cr=id==="creator";
+  if(!on)back=cr?"creator":"work";
+  document.body.classList.toggle("viewing",on);document.body.classList.toggle("creator",cr);
+  document.getElementById("sw-c").classList.toggle("on",back==="creator");document.getElementById("sw-e").classList.toggle("on",back!=="creator");
   if(on){page(i);scrollTo({top:0,behavior:"instant"})}
-  else{pv.innerHTML="";const t=id&&document.getElementById(id);if(t)t.scrollIntoView({behavior:"instant"})}
+  else{pv.innerHTML="";const t=!cr&&id&&document.getElementById(id);t?t.scrollIntoView({behavior:"instant"}):cr&&scrollTo({top:0,behavior:"instant"})}
 }
 addEventListener("hashchange",route);route();
+
+/* feedback: opens the visitor's email app with their message filled in */
+document.getElementById("fb").addEventListener("submit",e=>{
+  e.preventDefault();
+  const m=document.getElementById("fb-msg").value.trim(),n=document.getElementById("fb-name").value.trim();
+  if(!m)return;
+  location.href="mailto:work.nikhil016@gmail.com?subject="+encodeURIComponent("Feedback on your portfolio")+"&body="+encodeURIComponent(m+(n?"\n\nFrom "+n:""));
+  document.getElementById("fb-say").textContent="Your email app should have opened. If it did not, send your feedback to work.nikhil016@gmail.com";
+});
 
 /* soft parallax: scraps drift a little as you scroll */
 const deep=[...document.querySelectorAll("[data-depth]")].map(el=>({el,d:+el.dataset.depth,y:0}));
