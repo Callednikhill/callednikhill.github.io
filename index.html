@@ -78,7 +78,8 @@ nav .left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .play{width:92px;height:92px;border-radius:50%;background:var(--pink);display:grid;place-items:center;border:0;cursor:pointer;transition:scale .3s cubic-bezier(.2,.9,.3,1.5)}
 .play:hover{scale:1.12}
 .play::after{content:"";border-left:28px solid var(--paper);border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
-.reel .cap{position:absolute;left:0;right:0;bottom:26px;text-align:center;color:var(--ink);margin:0;font-size:1.7rem}
+.reel .cap{position:absolute;left:0;right:0;bottom:26px;text-align:center;color:var(--ink);margin:0;font-size:1.7rem;display:block;text-decoration:none}
+.reel.nocap{padding-bottom:16px}
 .reel .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .reel.ig{aspect-ratio:auto;max-width:350px;margin-inline:auto;width:100%}
 .reel.ig .screen{height:auto;aspect-ratio:9/18;background:#fff}
@@ -110,8 +111,8 @@ nav .left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   </div>
   <div class="reel paper wig" data-depth=".05" style="--d:-.3s">
     <i class="tape" style="top:-12px;left:36%;rotate:-5deg"></i>
-    <div class="screen" id="latest"></div>
-    <div class="cap note">watch my latest video</div>
+    <div class="screen" id="best"></div>
+    <a class="cap note" id="bestcap" href="#work">Cohort Launch Video →</a>
   </div>
 </div></header>
 
@@ -204,6 +205,7 @@ footer{text-align:center;padding:10px 20px 46px;font-size:.85rem;opacity:.75}
 <section id="creator"><div class="wrap">
   <h2 class="ctitle paper wig" style="--c:var(--yolk);--r:-2deg">The creator side</h2>
   <div class="cintro">
+    <div class="cleft">
     <div class="bio paper wig" style="--d:-.3s">
       <p class="note" style="font-size:1.6rem;margin:0 0 18px">(Hey, I'm Nikhil. I'm 11 years old and I just started making videos. I love making videos!)</p>
       <p>Hey, I'm Nikhil. I've been making videos for almost 10 years now, and to be honest, I don't have much to show for it.</p>
@@ -213,6 +215,12 @@ footer{text-align:center;padding:10px 20px 46px;font-size:.85rem;opacity:.75}
     <div class="clinks">
       <a class="paper wig" href="https://youtube.com/@called_nikhill" target="_blank" rel="noopener" style="--c:var(--pink);--r:-2deg">YouTube @called_nikhill ↗</a>
       <a class="paper wig" href="https://www.instagram.com/called_nikhill" target="_blank" rel="noopener" style="--r:2deg;--d:-.4s">Instagram @called_nikhill ↗</a>
+    </div>
+    </div>
+    <div class="reel paper wig" style="--r:2deg;--d:-.3s">
+      <i class="tape" style="top:-12px;left:36%;rotate:-5deg"></i>
+      <div class="screen" id="latest"></div>
+      <div class="cap note">watch my latest video</div>
     </div>
   </div>
   <h2 class="sub paper wig" style="--c:var(--pink);--r:1.5deg">My videos</h2>
@@ -268,7 +276,8 @@ body.creator #creator{display:block}
 body.creator .hero,body.creator .strip,body.creator #work,body.creator #about,body.viewing #creator{display:none}
 .ctitle{font-size:clamp(2.4rem,7vw,4.6rem)}
 .cintro{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;margin:40px 0 0}
-.clinks{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.cleft{display:grid;gap:32px}
+.clinks{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
 .clinks a{font-weight:800;padding:9px 18px;text-decoration:none}
 .sub{font-size:clamp(1.5rem,3.6vw,2.3rem);margin:64px 0 40px}
 @media (max-width:780px){.cintro{grid-template-columns:1fr}}
@@ -310,7 +319,9 @@ body.viewing .hero,body.viewing .strip,body.viewing #work,body.viewing #about,bo
    tag     : small label on a creator card, like "Tech" or "Vlog"
    collab  : true for a brand collaboration (shows only under "Brand collabs" on the creator side)
    brief   : what the brand needed        process: the steps, one per line */
-/* The frame at the top shows the newest public upload of this YouTube channel, on its own.
+/* The frame at the top of the editor side shows your best work. Put that project's id here. */
+const BEST="cohort-launch-video";
+/* The frame on the creator side shows the newest public upload of this YouTube channel, on its own.
    To pin one video instead, set LATEST_CHANNEL to "" and paste a link in LATEST. */
 const LATEST_CHANNEL="UCAi6Eogg6d0Z6yxsbUN_sNQ";
 const LATEST="https://www.instagram.com/reel/DfrFZ0zgqjN/";
@@ -321,6 +332,9 @@ const PROJECTS=[
   video:"https://youtu.be/Fv2mGoyqPF4",thumb:"https://i.ytimg.com/vi/Fv2mGoyqPF4/hqdefault.jpg",
   brief:"Make the script's ideas easy to follow.",
   process:["Edit and sound design in Premiere Pro.","Motion graphics built in After Effects, with Claude speeding up the build.","Finished in 6 to 7 hours thanks to an AI-accelerated workflow."]},
+ {id:"cohort-launch-video",title:"Cohort Launch Video",type:"motion",note:"Cohort 4 announcement",role:"Motion design, sound design",tools:"After Effects, Premiere Pro",year:"2026",
+  video:"https://www.instagram.com/reel/DhDOHnnRxPB/",thumb:"https://www.instagram.com/p/DhDOHnnRxPB/media/?size=l",
+  brief:"The announcement video for our recent Cohort 4. I built it in After Effects and did the sound design in Premiere Pro. A lot of intention went into this edit."},
  {id:"google-photos-storage",creator:true,title:"How Google Photos storage really works",type:"short",tag:"Tech",note:"Tech video",
   video:"https://www.instagram.com/reel/DfrFZ0zgqjN/",thumb:IMG+"uploads/work-assets/vid-385661-86664.jpeg",
   brief:"One of my tech videos. I talk about how Google Photos and its limited storage work, how you can get more and how not to. This is the tech side of my content, and there are more like it."},
@@ -414,6 +428,9 @@ const lt=document.getElementById("latest"),le=LATEST_CHANNEL?{src:"https://www.y
 if(le){lt.innerHTML=`<iframe src="${le.src}" title="My latest video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>`;if(le.ig)lt.closest(".reel").classList.add("ig")}
 else lt.innerHTML=`<a class="play" href="${esc(LATEST)}" target="_blank" rel="noopener" aria-label="Watch my latest video"></a>`;
 let back="work";
+const bp=PROJECTS.find(p=>p.id===BEST),bt=document.getElementById("best"),be=bp&&embed(bp.video||"");
+if(bp){const c=document.getElementById("bestcap");c.href="#"+bp.id;c.textContent=bp.title+" →"}
+if(be){bt.innerHTML=`<iframe src="${be.src}" title="${esc(bp.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>`;if(be.ig)bt.closest(".reel").classList.add("ig")}
 function route(){
   const id=location.hash.slice(1),i=PROJECTS.findIndex(p=>p.id===id),on=i>-1,cr=id==="creator";
   if(!on)back=cr?"creator":"work";
